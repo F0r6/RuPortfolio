@@ -24,6 +24,16 @@
   .contact-menu { opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s; }
   .nav-contact:hover .contact-menu, .nav-contact:focus-within .contact-menu { opacity: 1; visibility: visible; transform: none; transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s; }
   .contact-item { transition: background 0.15s; }
+  .switch-link { transition: background 0.2s ease, color 0.2s ease; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @supports not (view-transition-name: none) { .page-in { animation: pageIn 0.45s ease both; } }
+  .sw-indicator { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: linear-gradient(180deg, #d81440, #a8001f); box-shadow: 0 6px 16px -6px rgba(216,20,64,0.7), inset 0 1px 0 rgba(255,255,255,0.22); transition: left 0.32s cubic-bezier(0.65, 0, 0.35, 1), width 0.32s cubic-bezier(0.65, 0, 0.35, 1); pointer-events: none; z-index: 0; }
+  @media (prefers-reduced-motion: reduce) { .sw-indicator { transition: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+  @media (max-width: 1199px) { .nav-switch .sw-ic, .nav-switch .sw-soon { display: none !important; } }
+  @media (max-width: 820px) { .sw-ic, .sw-soon { display: none !important; } }
+  .switch-link:hover, .switch-link:focus-visible { background: rgba(255,255,255,0.08); color: #fff !important; }
   .contact-item:hover, .contact-item:focus-visible { background: rgba(255,255,255,0.06); }
   .card-preview { opacity: 0; transition: opacity 0.35s ease; }
   .card-preview.on { opacity: 1; }
@@ -47,11 +57,14 @@
 
   <div style="position: fixed; inset: 0; background-image: url('images/circuit-bg-grey.png'); background-repeat: no-repeat; background-position: 50.5% 50%; background-size: cover; transform: scale({{ bgScaleFactor }}); transform-origin: 50% 50%; opacity: 0.08; mix-blend-mode: screen; pointer-events: none; z-index: 0;"></div>
 
-  <header style="position: sticky; top: 0; z-index: 40;">
+  <header style="position: sticky; top: 0; z-index: 40; view-transition-name: site-header;">
   <nav style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: {{ navPad }}; background: rgba(11,10,12,0.75); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 24px -8px rgba(0,0,0,0.5);">
     <a href="#top" style="display: flex; align-items: center;">
       <img src="images/LogoSolo.png" alt="Ruairidh Booth logo" style="height: 48px; width: auto;">
     </a>
+    <sc-if value="{{ showNavSwitch }}" hint-placeholder-val="{{ true }}">
+      <nav class="nav-switch" aria-label="Portfolios" style="{{ navSwPos }} display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(18,15,20,0.72); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 24px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06); "><span aria-current="page" style="display: inline-flex; align-items: center; gap: {{ navSwGap }}; padding: {{ navSwPad }}; border-radius: 999px; font-size: {{ navSwFont }}; font-weight: 700; letter-spacing: {{ navSwTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #fff; background: linear-gradient(180deg, #d81440, #a8001f); box-shadow: 0 6px 16px -6px rgba(216,20,64,0.7), inset 0 1px 0 rgba(255,255,255,0.22);"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Programming</span><a class="switch-link" href="{{ artHref }}" style="display: inline-flex; align-items: center; gap: {{ navSwGap }}; padding: {{ navSwPad }}; border-radius: 999px; font-size: {{ navSwFont }}; font-weight: 700; letter-spacing: {{ navSwTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.4 0-8-3.1-8-7.5S7.6 4 12 4s8 3 8 6.5c0 2-1.6 3-3.5 3H15a2 2 0 0 0-1.5 3.3c.4.5.5 1.2.1 1.7-.4.4-1 .5-1.6.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg>Art</a><sc-if value="{{ designReady }}" hint-placeholder-val="{{ false }}"><a class="switch-link" href="{{ designHref }}" style="display: inline-flex; align-items: center; gap: {{ navSwGap }}; padding: {{ navSwPad }}; border-radius: 999px; font-size: {{ navSwFont }}; font-weight: 700; letter-spacing: {{ navSwTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design</a></sc-if><sc-if value="{{ designPending }}" hint-placeholder-val="{{ true }}"><span title="Design portfolio coming soon" style="display: inline-flex; align-items: center; gap: {{ navSwGap }}; padding: {{ navSwPad }}; border-radius: 999px; font-size: {{ navSwFont }}; font-weight: 700; letter-spacing: {{ navSwTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #8d877f;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design<span class="sw-soon" style="font-size: 9px; letter-spacing: 1px; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #a49f98;">Soon</span></span></sc-if></nav>
+    </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <button onClick="{{ toggleMobileMenu }}" aria-label="Menu" style="background: none; border: none; padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 5px;">
         <span style="width: 26px; height: 2px; background: #f2efec; border-radius: 2px;"></span>
@@ -62,8 +75,7 @@
     <div style="display: {{ navLinksDisplay }}; align-items: center; gap: 36px;">
       <a href="#top" style="font-size: 14px; font-weight: 500; text-decoration: none; color: #cfcac4;" style-hover="color: {{ accentColor }};">Home</a>
       <a href="#about" style="font-size: 14px; font-weight: 500; text-decoration: none; color: #cfcac4;" style-hover="color: {{ accentColor }};">About Me</a>
-      <a href="#work" style="font-size: 14px; font-weight: 500; text-decoration: none; color: #cfcac4;" style-hover="color: {{ accentColor }};">Portfolio</a>
-      <a href="{{ artHref }}" style="font-size: 14px; font-weight: 500; text-decoration: none; color: #cfcac4;" style-hover="color: {{ accentColor }};">Art Portfolio</a>
+      <a href="#work" style="font-size: 14px; font-weight: 500; text-decoration: none; color: #cfcac4;" style-hover="color: {{ accentColor }};">My Projects</a>
       <div class="nav-contact" style="position: relative;">
         <a href="#contact" aria-haspopup="true" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none; color: #f2efec; border-bottom: 2px solid {{ accentColorDark }}; padding-bottom: 4px;" style-hover="color: {{ accentColor }};">Contact <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="contact-menu" style="position: absolute; right: -12px; top: 100%; padding-top: 16px; z-index: 50;">
@@ -88,16 +100,16 @@
 
   <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; right: 0; top: 100%; z-index: 1; display: flex; flex-direction: column; gap: 22px; padding: 24px 24px 30px; background: rgba(11,10,12,0.97); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.5);">
+      <div style="margin: 0 0 4px;"><nav class="" aria-label="Portfolios menu" style="display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(18,15,20,0.72); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 24px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06); "><span aria-current="page" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #fff; background: linear-gradient(180deg, #d81440, #a8001f); box-shadow: 0 6px 16px -6px rgba(216,20,64,0.7), inset 0 1px 0 rgba(255,255,255,0.22);"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Programming</span><a class="switch-link" href="{{ artHref }}" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.4 0-8-3.1-8-7.5S7.6 4 12 4s8 3 8 6.5c0 2-1.6 3-3.5 3H15a2 2 0 0 0-1.5 3.3c.4.5.5 1.2.1 1.7-.4.4-1 .5-1.6.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg>Art</a><sc-if value="{{ designReady }}" hint-placeholder-val="{{ false }}"><a class="switch-link" href="{{ designHref }}" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design</a></sc-if><sc-if value="{{ designPending }}" hint-placeholder-val="{{ true }}"><span title="Design portfolio coming soon" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #8d877f;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design<span class="sw-soon" style="font-size: 9px; letter-spacing: 1px; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #a49f98;">Soon</span></span></sc-if></nav></div>
       <a href="#top" onClick="{{ closeMobileMenu }}" style="font-size: 17px; font-weight: 600; text-decoration: none; color: #f2efec;">Home</a>
       <a href="#about" onClick="{{ closeMobileMenu }}" style="font-size: 17px; font-weight: 600; text-decoration: none; color: #f2efec;">About Me</a>
-      <a href="#work" onClick="{{ closeMobileMenu }}" style="font-size: 17px; font-weight: 600; text-decoration: none; color: #f2efec;">Portfolio</a>
-      <a href="{{ artHref }}" style="font-size: 17px; font-weight: 600; text-decoration: none; color: #f2efec;">Art Portfolio</a>
+      <a href="#work" onClick="{{ closeMobileMenu }}" style="font-size: 17px; font-weight: 600; text-decoration: none; color: #f2efec;">My Projects</a>
       <a href="#contact" onClick="{{ closeMobileMenu }}" style="font-size: 17px; font-weight: 700; text-decoration: none; color: {{ accentColor }};">Contact</a>
     </div>
   </sc-if>
   </header>
 
-  <section id="top" style="min-height: calc(82vh / var(--uiz, 1)); display: flex; align-items: center; padding: {{ pagePad }}; position: relative;">
+  <section id="top" class="page-in" style="min-height: calc(82vh / var(--uiz, 1)); display: flex; align-items: center; padding: {{ pagePad }}; position: relative;">
     <sc-if value="{{ isGridHero }}" hint-placeholder-val="{{ true }}">
       <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black 30%, transparent 75%); pointer-events: none;"></div>
     </sc-if>
@@ -113,10 +125,13 @@
         I turn creative ideas into gameplay mechanics, creating immersive experiences and engaging players as much as possible in the digital world.
       </p>
       <a href="#work" style="text-decoration: none; font-weight: 600; font-size: 15px; color: #fff; background: linear-gradient(180deg, #d81440, #a8001f); padding: 16px 32px; border-radius: 999px; display: inline-block; box-shadow: 0 14px 30px -8px {{ buttonGlow55 }}, inset 0 1px 0 rgba(255,255,255,0.2); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;" style-hover="background: {{ accentColor }}; transform: scale(var(--hover-scale));" style-active="transform: scale(0.94); box-shadow: 0 6px 14px -6px {{ buttonGlow50 }}, inset 0 1px 0 rgba(255,255,255,0.15);">View My Projects Here →</a>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 26px;"><nav class="" aria-label="Other portfolios" style="display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(18,15,20,0.72); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 24px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06); "><span aria-current="page" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #fff; background: linear-gradient(180deg, #d81440, #a8001f); box-shadow: 0 6px 16px -6px rgba(216,20,64,0.7), inset 0 1px 0 rgba(255,255,255,0.22);"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Programming</span><a class="switch-link" href="{{ artHref }}" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4.4 0-8-3.1-8-7.5S7.6 4 12 4s8 3 8 6.5c0 2-1.6 3-3.5 3H15a2 2 0 0 0-1.5 3.3c.4.5.5 1.2.1 1.7-.4.4-1 .5-1.6.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg>Art</a><sc-if value="{{ designReady }}" hint-placeholder-val="{{ false }}"><a class="switch-link" href="{{ designHref }}" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; text-decoration: none; color: #cfcac4;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design</a></sc-if><sc-if value="{{ designPending }}" hint-placeholder-val="{{ true }}"><span title="Design portfolio coming soon" style="display: inline-flex; align-items: center; gap: {{ switchGap }}; padding: {{ switchPad }}; border-radius: 999px; font-size: {{ switchFont }}; font-weight: 700; letter-spacing: {{ switchTrack }}; text-transform: uppercase; white-space: nowrap; position: relative; z-index: 1; color: #8d877f;"><svg class="sw-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M12 8v8M8 12h8"/></svg>Design<span class="sw-soon" style="font-size: 9px; letter-spacing: 1px; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #a49f98;">Soon</span></span></sc-if></nav></div>
+      </sc-if>
     </div>
   </section>
 
-  <div style="padding: {{ pagePad }}; padding-bottom: 80px; position: relative;">
+  <div style="padding: {{ pagePad }}; padding-bottom: 40px; position: relative;">
     <div style="max-width: {{ panelMax }}; margin: 0 auto; border: 1px solid rgba(255,255,255,0.25); border-radius: {{ panelRadius }}; background: linear-gradient(180deg, rgba(46,46,50,1), rgba(30,30,33,1)); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.65), 0 12px 90px rgba(176,16,46,0.18), inset 0 1px 0 rgba(255,255,255,0.12); padding: {{ panelPad }};">
 
       <section id="about">
@@ -253,7 +268,18 @@
                 </sc-if>
                 <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,10,12,0.92), rgba(11,10,12,0.15) 45%, transparent 70%); pointer-events: none;"></div>
                 <div style="position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); pointer-events: none;"></div>
-                <span style="position: absolute; left: 18px; bottom: 16px; text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; font-weight: 700; color: {{ accentColor }}; background: rgba(11,10,12,0.55); backdrop-filter: blur(6px); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,58,88,0.3);">{{ p.tag }}</span>
+                <sc-if value="{{ p.wip }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;" aria-label="In progress, {{ p.wipPct }} built">
+                    <span style="position: absolute; top: 46px; right: -76px; width: 300px; transform: rotate(45deg); text-align: center; padding: 9px 0; background: #c8102e; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; box-shadow: 0 6px 16px rgba(0,0,0,0.45); overflow: hidden;">
+                      <span style="position: absolute; left: 0; right: 0; top: 3px; border-top: 1px dashed rgba(255,255,255,0.35);" aria-hidden="true"></span>
+                      <span style="position: absolute; left: 0; width: {{ p.wipFill }}; top: 2px; height: 2px; background: #fff;" aria-hidden="true"></span>
+                      In Progress · {{ p.wipPct }}
+                      <span style="position: absolute; left: 0; right: 0; bottom: 3px; border-bottom: 1px dashed rgba(255,255,255,0.35);" aria-hidden="true"></span>
+                      <span style="position: absolute; left: 0; width: {{ p.wipFill }}; bottom: 2px; height: 2px; background: #fff;" aria-hidden="true"></span>
+                    </span>
+                  </span>
+                </sc-if>
+                <span style="display: {{ p.tagDisp }}; position: absolute; left: 18px; bottom: 16px; text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; font-weight: 700; color: {{ accentColor }}; background: rgba(11,10,12,0.55); backdrop-filter: blur(6px); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,58,88,0.3);">{{ p.tag }}</span>
               </div>
               <div style="padding: 22px 24px 26px;">
                 <h3 style="font-size: 21px; font-weight: 700; margin: 0 0 10px;">{{ p.title }}</h3>
@@ -290,7 +316,7 @@
     </div>
   </div>
 
-  <div style="position: relative; background: #050505; overflow: hidden; margin-top: 40px; padding-top: 100px; mask-image: linear-gradient(180deg, transparent 0px, black {{ contactFadeHeight }}px); -webkit-mask-image: linear-gradient(180deg, transparent 0px, black {{ contactFadeHeight }}px);">
+  <div style="position: relative; background: #050505; overflow: hidden; margin-top: 40px; padding-top: 40px; mask-image: linear-gradient(180deg, transparent 0px, black {{ contactFadeHeight }}px); -webkit-mask-image: linear-gradient(180deg, transparent 0px, black {{ contactFadeHeight }}px);">
     <div style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: min(900px, 90vw); height: min(700px, 80vw); background: radial-gradient(ellipse, {{ glowTint16 }}, transparent 68%); pointer-events: none;"></div>
 
   <section id="contact" style="padding: {{ contactPad }}; padding-bottom: 0; text-align: center; position: relative;">
@@ -320,7 +346,13 @@
       <div style="position: fixed; top: 12%; right: 6%; width: min(480px, 90vw); height: min(480px, 90vw); background: radial-gradient(circle, {{ glowTint28 }}, transparent 70%); filter: blur(20px); pointer-events: none;"></div>
       <nav style="position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: {{ navPad }}; background: rgba(11,10,12,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07);">
         <button onClick="{{ closeProject }}" style="background: {{ buttonTint1 }}; border: 1px solid {{ buttonBorder }}; color: #f2efec; font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 999px; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px -8px rgba(0,0,0,0.6);" style-hover="border-color: {{ accentColor }}; color: {{ accentColor }};">← Back to Work</button>
-        <img src="images/LogoSolo.png" alt="Ruairidh Booth logo" style="height: 28px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button onClick="{{ copyProjectLink }}" aria-live="polite" title="Copy a link straight to this project" style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid rgba(255,255,255,0.18); color: {{ copyLinkColor }}; font-size: 13.5px; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; font-family: inherit; transition: color 0.2s, border-color 0.2s;" style-hover="border-color: {{ accentColor }}; color: {{ accentColor }};">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            {{ copyLinkLabel }}
+          </button>
+          <img src="images/LogoSolo.png" alt="Ruairidh Booth logo" style="height: 28px; display: {{ navLogoDisp }};">
+        </div>
       </nav>
 
       <div style="padding: {{ pagePad }}; padding-top: 40px; padding-bottom: 80px; position: relative;">
@@ -438,7 +470,10 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;motionIntensity&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;standard&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;minimal&quot;, &quot;standard&quot;, &quot;bold&quot;], &quot;section&quot;: &quot;Interaction&quot;}, &quot;showGameJams&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot;}, &quot;heroStyle&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;grid&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;grid&quot;, &quot;scanlines&quot;], &quot;section&quot;: &quot;Visuals&quot;}, &quot;bgScale&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 105, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 100, &quot;max&quot;: 220, &quot;step&quot;: 5, &quot;section&quot;: &quot;Visuals&quot;}, &quot;contactFadeHeight&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 160, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 800, &quot;step&quot;: 10, &quot;section&quot;: &quot;Visuals&quot;}, &quot;parkourProgress&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 75, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;unit&quot;: &quot;%&quot;, &quot;section&quot;: &quot;Work in progress&quot;}, &quot;racingvrProgress&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 25, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;unit&quot;: &quot;%&quot;, &quot;section&quot;: &quot;Work in progress&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;motionIntensity&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;standard&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;minimal&quot;, &quot;standard&quot;, &quot;bold&quot;], &quot;section&quot;: &quot;Interaction&quot;}, &quot;showGameJams&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot;}, &quot;heroStyle&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;grid&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;grid&quot;, &quot;scanlines&quot;], &quot;section&quot;: &quot;Visuals&quot;}, &quot;bgScale&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 105, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 100, &quot;max&quot;: 220, &quot;step&quot;: 5, &quot;section&quot;: &quot;Visuals&quot;}, &quot;contactFadeHeight&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 160, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 800, &quot;step&quot;: 10, &quot;section&quot;: &quot;Visuals&quot;}, &quot;parkourProgress&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 75, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;unit&quot;: &quot;%&quot;, &quot;section&quot;: &quot;Work in progress&quot;}, &quot;racingvrProgress&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 25, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;unit&quot;: &quot;%&quot;, &quot;section&quot;: &quot;Work in progress&quot;}, &quot;designPortfolioUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Links&quot;}}">
+var __rbArrivedViaSwitch = (function () {
+  try { var v = sessionStorage.getItem('rbPortfolioNav'); if (v) sessionStorage.removeItem('rbPortfolioNav'); return !!v; } catch (e) { return false; }
+})();
 
 function hexToRgba(hex, alpha) {
   const h = hex.replace('#', '');
@@ -449,7 +484,7 @@ function hexToRgba(hex, alpha) {
 }
 
 class Component extends DCLogic {
-  state = { activeId: null, showArt: false, artFilter: 'All', lightboxIndex: null, isLoading: true, preloaderOpacity: 1, isMobile: typeof window !== 'undefined' && window.innerWidth <= 820, vw: typeof window !== 'undefined' ? window.innerWidth : 1440, vh: typeof window !== 'undefined' ? window.innerHeight : 900, mobileMenuOpen: false, hoverId: null };
+  state = { activeId: null, showArt: false, artFilter: 'All', lightboxIndex: null, isLoading: !__rbArrivedViaSwitch, preloaderOpacity: __rbArrivedViaSwitch ? 0 : 1, isMobile: typeof window !== 'undefined' && window.innerWidth <= 820, vw: typeof window !== 'undefined' ? window.innerWidth : 1440, vh: typeof window !== 'undefined' ? window.innerHeight : 900, mobileMenuOpen: false, hoverId: null };
 
   projects = [
     {
@@ -675,14 +710,55 @@ class Component extends DCLogic {
     { period: 'Sep 2020 – Apr 2021', title: 'Game Design & Programming Internship — Gordon Ross (ex GTA, Lemmings)', desc: 'Designed and built a Pac-Man clone in Unity, from GDD and milestone roadmap through to a fully playable build.' }
   ];
 
+  // ---- Shareable project links: index.html#project/<id> ----
+  _isDevView() { return typeof location !== 'undefined' && /\.dc\.html$/.test(decodeURIComponent(location.pathname)); }
+  _projectIdFromHash() {
+    if (typeof location === 'undefined') return null;
+    const m = /^#project\/([\w-]+)$/.exec(location.hash || '');
+    return m && this.projects.some(p => p.id === m[1]) ? m[1] : null;
+  }
+  _projectUrl(id) {
+    if (this._isDevView()) return 'https://f0r6.github.io/RuPortfolio/#project/' + id;
+    return location.origin + location.pathname + location.search + '#project/' + id;
+  }
+  openProjectById(id) {
+    this.setState({ activeId: id, linkCopied: false });
+    if (!this._isDevView()) { try { history.pushState({ rbProject: id }, '', '#project/' + id); } catch (e) {} }
+  }
+  closeProjectView() {
+    if (!this._isDevView()) {
+      try {
+        if (history.state && history.state.rbProject && !history.state.rbEntry) { history.back(); return; }
+        history.replaceState(null, '', location.pathname + location.search);
+      } catch (e) {}
+    }
+    this.setState({ activeId: null });
+  }
+  copyProjectLink() {
+    const url = this._projectUrl(this.state.activeId);
+    const done = () => { this.setState({ linkCopied: true }); clearTimeout(this._copyTimer); this._copyTimer = setTimeout(() => this.setState({ linkCopied: false }), 2200); };
+    const fallback = () => { try { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch (e) { window.prompt('Copy this link:', url); } };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+  }
+
   componentDidUpdate() {
     if (this._lastActiveId !== this.state.activeId) {
       this._lastActiveId = this.state.activeId;
       if (this.state.activeId) window.scrollTo(0, 0);
+      if (typeof document !== 'undefined') {
+        if (!this._baseTitle) this._baseTitle = (!this._projectIdFromHash() && document.title) || 'Ruairidh Booth | Programming Portfolio';
+        const ap = this.projects.find(p => p.id === this.state.activeId);
+        document.title = ap ? ap.title + ' | Ruairidh Booth' : this._baseTitle;
+      }
     }
   }
 
   componentDidMount() {
+    const linkedId = this._projectIdFromHash();
+    if (linkedId) { try { history.replaceState({ rbProject: linkedId, rbEntry: true }, '', location.href); } catch (e) {} this.setState({ activeId: linkedId }); }
+    this._popHandler = () => { const id = this._projectIdFromHash(); if (id !== this.state.activeId) this.setState({ activeId: id, linkCopied: false }); };
+    window.addEventListener('popstate', this._popHandler);
+    window.addEventListener('hashchange', this._popHandler);
     this._keyHandler = (e) => {
       if (this.state.lightboxIndex == null) return;
       const list = this.state.artFilter === 'All' ? this.artPieces : this.artPieces.filter(a => a.cat === this.state.artFilter);
@@ -691,6 +767,57 @@ class Component extends DCLogic {
       if (e.key === 'Escape') this.setState({ lightboxIndex: null });
     };
     window.addEventListener('keydown', this._keyHandler);
+
+    this._switchHandler = (e) => {
+      const a = e.target.closest && e.target.closest('a.switch-link');
+      if (!a || !a.closest('nav')) return;
+      if (this._switchBypass) { this._switchBypass = false; return; }
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rbPortfolioNav', '1'); } catch (err) {}
+      const nav = a.closest('nav');
+      const active = nav.querySelector('[aria-current="page"]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const go = () => { this._switchBypass = true; a.click(); };
+      if (!active || reduce) { go(); return; }
+      const nr = nav.getBoundingClientRect();
+      const scale = nav.offsetWidth ? nr.width / nav.offsetWidth : 1;
+      const pos = (el) => { const r = el.getBoundingClientRect(); return { left: (r.left - nr.left) / scale - nav.clientLeft, width: r.width / scale }; };
+      const from = pos(active), to = pos(a);
+      if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative';
+      const ind = document.createElement('span');
+      ind.className = 'sw-indicator';
+      ind.style.transition = 'none';
+      ind.style.left = from.left + 'px';
+      ind.style.width = from.width + 'px';
+      nav.insertBefore(ind, nav.firstChild);
+      active.style.background = 'transparent';
+      active.style.boxShadow = 'none';
+      active.style.color = '#cfcac4';
+      void ind.offsetWidth;
+      ind.style.transition = '';
+      ind.style.left = to.left + 'px';
+      ind.style.width = to.width + 'px';
+      a.style.color = '#fff';
+      a.style.background = 'transparent';
+      setTimeout(go, 330);
+    };
+    document.addEventListener('click', this._switchHandler);
+
+    if (typeof location !== 'undefined' && !/\.dc\.html$/.test(decodeURIComponent(location.pathname))) {
+      const others = ['index.html', 'art.html'].filter(u => !location.pathname.endsWith('/' + u) && !(u === 'index.html' && /\/$/.test(location.pathname)));
+      try {
+        if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+          const sr = document.createElement('script');
+          sr.type = 'speculationrules';
+          sr.textContent = JSON.stringify({ prerender: [{ source: 'list', urls: others }] });
+          document.head.appendChild(sr);
+        } else {
+          others.forEach(u => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); });
+        }
+      } catch (err) {}
+    }
+
 
     this._smoothScrollTo = (targetY, duration) => {
       const startY = window.pageYOffset;
@@ -725,16 +852,19 @@ class Component extends DCLogic {
     this._resizeHandler = () => this.setState({ isMobile: window.innerWidth <= 820, vw: window.innerWidth, vh: window.innerHeight });
     window.addEventListener('resize', this._resizeHandler);
 
-    this._loadTimer = setTimeout(() => {
+    if (!__rbArrivedViaSwitch) this._loadTimer = setTimeout(() => {
       this.setState({ preloaderOpacity: 0 });
       this._loadTimer2 = setTimeout(() => this.setState({ isLoading: false }), 500);
     }, 700);
   }
 
   componentWillUnmount() {
+    window.removeEventListener('popstate', this._popHandler);
+    window.removeEventListener('hashchange', this._popHandler);
     window.removeEventListener('keydown', this._keyHandler);
     window.removeEventListener('resize', this._resizeHandler);
     document.removeEventListener('click', this._anchorHandler);
+    document.removeEventListener('click', this._switchHandler);
     clearTimeout(this._loadTimer);
     clearTimeout(this._loadTimer2);
   }
@@ -789,6 +919,19 @@ class Component extends DCLogic {
       }),
       homeHref: isDev ? 'Ruairidh Booth Portfolio.dc.html' : 'index.html',
       artHref: isDev ? 'Art Portfolio.dc.html' : 'art.html',
+      designHref: (this.props.designPortfolioUrl || '').trim(),
+      designReady: !!(this.props.designPortfolioUrl || '').trim(),
+      designPending: !(this.props.designPortfolioUrl || '').trim(),
+      showNavSwitch: !isMobile,
+      navSwPos: vpW >= 1100 ? 'position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);' : '',
+      navSwPad: vpW < 1200 ? '6px 11px' : '7px 14px',
+      navSwFont: vpW < 1200 ? '11px' : '11.5px',
+      navSwTrack: '1px',
+      navSwGap: '7px',
+      switchPad: isMobile ? '7px 9px' : '10px 18px',
+      switchFont: isMobile ? '10.5px' : '12.5px',
+      switchTrack: isMobile ? '0.6px' : '1.2px',
+      switchGap: isMobile ? '5px' : '8px',
       bgPositionX: this.props.bgPositionX ?? 60,
       bgScale: this.props.bgScale ?? 105,
       bgScaleFactor: (this.props.bgScale ?? 105) / 100,
@@ -830,7 +973,7 @@ class Component extends DCLogic {
       panelPad: isMobile ? (isTabletPortrait ? '64px 40px' : '48px 22px') : (isLandscapePhone ? '48px 32px' : '80px 56px'),
       artPanelPad: isMobile ? '40px 22px' : '64px 56px',
       panelRadius: isMobile ? '24px' : '40px',
-      contactPad: isMobile ? '64px 20px' : '100px 48px',
+      contactPad: isMobile ? '48px 20px' : '64px 48px',
       footerPadX: isMobile ? '20px' : '48px',
       twoColGrid: isMobile ? '1fr' : 'minmax(min(280px, 100%), 1.2fr) minmax(min(240px, 100%), 1fr)',
       projectsGrid: isMobile ? (isTabletPortrait ? 'repeat(2, minmax(0, 1fr))' : '1fr') : (isLandscapePhone ? 'repeat(2, minmax(0, 1fr))' : (isUltraWide ? 'repeat(3, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(min(400px, 100%), 1fr))')),
@@ -860,7 +1003,7 @@ class Component extends DCLogic {
         const pct = p.id === 'racingvr'
           ? (this.props.racingvrProgress ?? 25)
           : (this.props.parkourProgress ?? 58);
-        return Object.assign({}, p, extra, { cover: this.wipCover(pct) });
+        return Object.assign({}, p, extra, { cover: p.preview ? p.preview.replace(/\.mp4$/, '.jpg') : this.wipCover(pct), wipPct: pct + '%', tag: (p.tag || '').replace(/\s*·\s*work in progress/i, ''), wipFill: (60 + pct * 1.8) + 'px' });
       }),
       featuredGrid: (isMobile && !isTabletPortrait) ? '1fr' : 'minmax(0, 1.35fr) minmax(0, 1fr)',
       featuredGap: isMobile ? '18px' : '32px',
@@ -878,7 +1021,7 @@ class Component extends DCLogic {
         const pct = p.id === 'racingvr'
           ? (this.props.racingvrProgress ?? 25)
           : (this.props.parkourProgress ?? 58);
-        return Object.assign({}, p, { cover: this.wipCover(pct) });
+        return Object.assign({}, p, { cover: p.preview ? p.preview.replace(/\.mp4$/, '.jpg') : this.wipCover(pct), wipPct: pct + '%', tag: (p.tag || '').replace(/\s*·\s*work in progress/i, ''), wipFill: (60 + pct * 1.8) + 'px' });
       }),
       jams: this.jams,
       artFilters: this.artFilters,
@@ -903,8 +1046,12 @@ class Component extends DCLogic {
       activeNoVideo: !!(this.projects.find(p => p.id === this.state.activeId)) && !(this.projects.find(p => p.id === this.state.activeId).video || this.projects.find(p => p.id === this.state.activeId).localVideo),
       activeVideoSrc: (() => { const ap = this.projects.find(p => p.id === this.state.activeId); if (!ap || !ap.video) return ''; return ap.video + (ap.video.indexOf('?') >= 0 ? '&' : '?') + 'autoplay=1&mute=1&playsinline=1&rel=0'; })(),
       activeProject: this.projects.find(p => p.id === this.state.activeId) || null,
-      openProject: (e) => this.setState({ activeId: e.currentTarget.dataset.id }),
-      closeProject: () => this.setState({ activeId: null })
+      openProject: (e) => this.openProjectById(e.currentTarget.dataset.id),
+      closeProject: () => this.closeProjectView(),
+      copyProjectLink: () => this.copyProjectLink(),
+      copyLinkLabel: this.state.linkCopied ? 'Link copied!' : (this.state.isMobile ? 'Copy link' : 'Copy link to project'),
+      copyLinkColor: this.state.linkCopied ? this.props.accentColor || '#ff3a58' : '#f2efec',
+      navLogoDisp: this.state.isMobile ? 'none' : 'block'
     };
   }
 }
